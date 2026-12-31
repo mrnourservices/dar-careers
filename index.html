@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دار العالمية للتشييد والبناء | بوابة التوظيف</title>
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/m7mdnour12/DarAlAlamiaEMS/refs/heads/main/Logo.jpg">
+  <meta name="theme-color" content="#D22730">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #D22730;
+      --red-dark: #A51B22;
+      --red-soft: rgba(210, 39, 48, 0.10);
+      --ink: #0F172A;
+      --muted: #475569;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --border: rgba(255, 255, 255, 0.80);
+      --line: rgba(15, 23, 42, 0.10);
+      --shadow: 0 18px 46px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.08);
+      --radius: 24px;
+      --ctrl-radius: 14px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden; }
+    body {
+      font-family: 'Cairo', 'Poppins', sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.62) 0%, rgba(19, 78, 124, 0.42) 50%, rgba(210, 39, 48, 0.25) 100%),
+        url('https://raw.githubusercontent.com/m7mdnour12/ems-portal/refs/heads/main/bg-home.jpg') center/cover fixed no-repeat;
+      line-height: 1.6;
+      padding: 20px 14px 48px;
+      position: relative;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 420px; height: 420px; top: -100px; right: -80px;
+      background: rgba(210, 39, 48, 0.28);
+    }
+    body::after {
+      width: 460px; height: 460px; bottom: -130px; left: -100px;
+      background: rgba(14, 165, 233, 0.32);
+    }
+
+    body.en { direction: ltr; font-family: 'Poppins', 'Cairo', sans-serif; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ===== Glass Card ===== */
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 26px;
+      animation: fadeUp .42s var(--ease) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Top Bar ===== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      height: 54px;
+      width: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      background: #fff;
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .brand-title span {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 1px;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font: 700 13px 'Cairo', 'Poppins', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      transition: transform .2s var(--spring), background .2s ease;
+    }
+    .lang-btn:hover { transform: translateY(-1px) scale(1.03); background: #fff; }
+
+    /* ===== Hero Badge & Overview ===== */
+    .event-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid rgba(210, 39, 48, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .overview-text {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: #1E293B;
+      line-height: 1.75;
+    }
+    .overview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      text-decoration: none;
+    }
+    a.meta-chip:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ===== Section Headers ===== */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--red) 0%, #EF4444 100%);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(210, 39, 48, 0.28);
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .sec-head p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* ===== Form Layout ===== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .full { grid-column: 1 / -1; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+    label .req { color: var(--red); margin-inline-start: 2px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--ctrl-radius);
+      border: 1.5px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      background: #fff;
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(210, 39, 48, 0.14);
+    }
+    .ltr-input { direction: ltr; text-align: left; }
+
+    /* ===== Upload Zone ===== */
+    .drop-zone {
+      position: relative;
+      border: 2px dashed rgba(210, 39, 48, 0.42);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.56);
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .22s var(--ease);
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--red);
+      background: rgba(254, 242, 242, 0.78);
+      transform: translateY(-2px);
+    }
+    .drop-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .drop-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: var(--red-soft);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drop-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .drop-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .file-pill {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 13px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .file-pill.show { display: flex; }
+    .file-remove {
+      background: transparent;
+      border: none;
+      color: #DC2626;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 6px;
+    }
+
+    /* ===== Submit Button ===== */
+    .submit-btn {
+      width: 100%;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--red) 0%, #EF4444 100%);
+      color: #fff;
+      font: 800 16px 'Cairo', 'Poppins', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(210, 39, 48, 0.35);
+      transition: transform .2s var(--spring), box-shadow .2s ease, opacity .2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(210, 39, 48, 0.42);
+    }
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+    .submit-btn.loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== Success Screen ===== */
+    #successCard {
+      display: none;
+      text-align: center;
+      padding: 40px 26px;
+    }
+    .success-badge {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #DCFCE7;
+      color: #059669;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.22);
+    }
+    .app-id-box {
+      display: inline-block;
+      margin: 14px 0 18px;
+      padding: 10px 22px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px dashed rgba(15, 23, 42, 0.22);
+      font-family: 'Poppins', monospace;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: var(--ink);
+    }
+    .outline-btn {
+      background: #fff;
+      border: 1.5px solid var(--red);
+      color: var(--red);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font: 700 14px 'Cairo', 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .outline-btn:hover { background: var(--red); color: #fff; }
+
+    /* ===== Toast ===== */
+    #toastWrap {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(440px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+      border-inline-start: 4px solid var(--red);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      animation: fadeUp .25s var(--ease) both;
+    }
+    .toast.success { border-inline-start-color: #059669; }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+      margin-top: 6px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 640px) {
+      .glass-card { padding: 20px 16px; border-radius: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      input, select, textarea { font-size: 16px; }
+      .brand-title h1 { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toastWrap"></div>
+
+<div class="wrap">
+  <!-- ===== بطاقة الشركة والملخص ===== -->
+  <section class="glass-card">
+    <div class="top-bar">
+      <div class="brand">
+        <img class="brand-logo" src="https://raw.githubusercontent.com/m7mdnour12/DarAlAlamiaEMS/refs/heads/main/Logo.jpg" alt="Dar Al-Alamia Logo">
+        <div class="brand-title">
+          <h1 data-ar="دار العالمية للتشييد والبناء" data-en="DAR AL-ALAMIA">دار العالمية للتشييد والبناء</h1>
+          <span data-ar="DAR AL-ALAMIA • تأسست عام 2013" data-en="Construction & Engineering • Est. 2013">DAR AL-ALAMIA • تأسست عام 2013</span>
+        </div>
+      </div>
+      <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+    </div>
+
+    <div class="event-pill" data-ar="🎯 ملتقى التوظيف الهندسي — قدّم الآن" data-en="🎯 Engineering Recruitment Event — Apply Now">
+      🎯 ملتقى التوظيف الهندسي — قدّم الآن
+    </div>
+
+    <p class="overview-text" id="overviewText"
+       data-ar="تأسست دار العالمية للتشييد والبناء عام 2013 لتكون بوابةً للاحترافية الهندسية، مع تركيز خاص على المشروعات الهندسية والإنشائية الكبرى، ومواد البناء، والحلول المتكاملة (Turn-Key) للأنظمة الكهربائية والميكانيكية، ومشروعات المباني وتطوير واستثمار المرافق. نقدم خدمات وحلولاً مستدامة عبر نطاق واسع من التخصصات الهندسية المتعددة."
+       data-en="Dar Al-Alamia was founded in 2013 with the aim to be the gateway to engineering professionalism, with a special focus on large engineering & construction projects, building materials, electrical & mechanical turn-key solutions, building projects, and utility investment & development. We provide sustainable solutions across a wide spectrum of multidisciplinary engineering specializations.">
+      تأسست دار العالمية للتشييد والبناء عام 2013 لتكون بوابةً للاحترافية الهندسية، مع تركيز خاص على المشروعات الهندسية والإنشائية الكبرى، ومواد البناء، والحلول المتكاملة (Turn-Key) للأنظمة الكهربائية والميكانيكية، ومشروعات المباني وتطوير واستثمار المرافق. نقدم خدمات وحلولاً مستدامة عبر نطاق واسع من التخصصات الهندسية المتعددة.
+    </p>
+
+    <div class="overview-meta">
+      <a class="meta-chip" href="http://www.daralalamia.com" target="_blank" rel="noopener">
+        🌐 www.daralalamia.com
+      </a>
+      <span class="meta-chip" data-ar="⚡ تقديم سريع بدون تسجيل دخول" data-en="⚡ Quick apply — No login required">
+        ⚡ تقديم سريع بدون تسجيل دخول
+      </span>
+      <span class="meta-chip" data-ar="🏗️ جميع التخصصات الهندسية" data-en="🏗️ All Engineering Disciplines">
+        🏗️ جميع التخصصات الهندسية
+      </span>
+    </div>
+  </section>
+
+  <!-- ===== استمارة التقديم + رفع السيرة الذاتية ===== -->
+  <form id="appForm" class="glass-card" novalidate>
+    <div class="sec-head">
+      <span class="sec-num">1</span>
+      <div>
+        <h2 data-ar="بيانات المتقدم" data-en="Candidate Application">بيانات المتقدم</h2>
+        <p data-ar="املأ بياناتك الأساسية وسيتواصل معك فريق التوظيف" data-en="Fill in your details and our recruitment team will reach out">املأ بياناتك الأساسية وسيتواصل معك فريق التوظيف</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field full">
+        <label for="fullName"><span data-ar="الاسم الرباعي" data-en="Full Name">الاسم الرباعي</span><span class="req">*</span></label>
+        <input type="text" id="fullName" required data-ph-ar="مثال: أحمد محمد علي حسن" data-ph-en="e.g. Ahmed Mohamed Ali" placeholder="مثال: أحمد محمد علي حسن">
+      </div>
+
+      <div class="field">
+        <label for="phone"><span data-ar="رقم الموبايل (واتساب)" data-en="Phone / WhatsApp">رقم الموبايل (واتساب)</span><span class="req">*</span></label>
+        <input type="tel" id="phone" class="ltr-input" required placeholder="01012345678">
+      </div>
+
+      <div class="field">
+        <label for="email"><span data-ar="البريد الإلكتروني" data-en="Email Address">البريد الإلكتروني</span><span class="req">*</span></label>
+        <input type="email" id="email" class="ltr-input" required placeholder="name@example.com">
+      </div>
+
+      <div class="field">
+        <label for="specialization"><span data-ar="التخصص الهندسي" data-en="Engineering Specialization">التخصص الهندسي</span><span class="req">*</span></label>
+        <select id="specialization" required>
+          <option value="" data-ar="-- اختر التخصص --" data-en="-- Select Specialization --">-- اختر التخصص --</option>
+          <option value="Civil Engineering" data-ar="هندسة مدنية (Civil)" data-en="Civil Engineering">هندسة مدنية (Civil)</option>
+          <option value="Architectural Engineering" data-ar="هندسة معمارية (Architecture)" data-en="Architectural Engineering">هندسة معمارية (Architecture)</option>
+          <option value="Electrical Engineering" data-ar="هندسة كهرباء (Electrical)" data-en="Electrical Engineering">هندسة كهرباء (Electrical)</option>
+          <option value="Mechanical Engineering" data-ar="هندسة ميكانيكا (Mechanical)" data-en="Mechanical Engineering">هندسة ميكانيكا (Mechanical)</option>
+          <option value="Technical Office" data-ar="مكتب فني (Technical Office)" data-en="Technical Office">مكتب فني (Technical Office)</option>
+          <option value="Site / Execution" data-ar="تنفيذ / موقع (Site Engineering)" data-en="Site / Execution">تنفيذ / موقع (Site Engineering)</option>
+          <option value="Planning & Scheduling" data-ar="تخطيط ومتابعة (Planning)" data-en="Planning & Scheduling">تخطيط ومتابعة (Planning)</option>
+          <option value="Quantity Surveying (QS)" data-ar="حصر كميات ومستخلصات (QS)" data-en="Quantity Surveying (QS)">حصر كميات ومستخلصات (QS)</option>
+          <option value="Cost Control" data-ar="مراقبة تكاليف (Cost Control)" data-en="Cost Control">مراقبة تكاليف (Cost Control)</option>
+          <option value="Contracts & Tendering" data-ar="عقود ومناقصات (Contracts / Tendering)" data-en="Contracts & Tendering">عقود ومناقصات (Contracts / Tendering)</option>
+          <option value="BIM Engineering" data-ar="هندسة BIM" data-en="BIM Engineering">هندسة BIM</option>
+          <option value="QA / QC" data-ar="جودة (QA / QC)" data-en="QA / QC">جودة (QA / QC)</option>
+          <option value="HSE / Safety" data-ar="سلامة وصحة مهنية (HSE / Safety)" data-en="HSE / Safety">سلامة وصحة مهنية (HSE / Safety)</option>
+          <option value="Surveying" data-ar="مساحة (Surveying)" data-en="Surveying">مساحة (Surveying)</option>
+          <option value="Procurement / Supply Chain" data-ar="مشتريات وسلاسل إمداد (Procurement)" data-en="Procurement / Supply Chain">مشتريات وسلاسل إمداد (Procurement)</option>
+          <option value="Structural Design" data-ar="تصميم إنشائي (Structural Design)" data-en="Structural Design">تصميم إنشائي (Structural Design)</option>
+          <option value="MEP Engineering" data-ar="أنظمة كهروميكانيكية (MEP)" data-en="MEP Engineering">أنظمة كهروميكانيكية (MEP)</option>
+          <option value="Other Engineering" data-ar="تخصص هندسي آخر (Other)" data-en="Other Engineering">تخصص هندسي آخر (Other)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="experience"><span data-ar="سنوات الخبرة" data-en="Years of Experience">سنوات الخبرة</span><span class="req">*</span></label>
+        <select id="experience" required>
+          <option value="" data-ar="-- اختر سنوات الخبرة --" data-en="-- Select Experience --">-- اختر سنوات الخبرة --</option>
+          <option value="Fresh Graduate (0-1)" data-ar="حديث التخرج (0 - 1 سنة)" data-en="Fresh Graduate (0 - 1 Year)">حديث التخرج (0 - 1 سنة)</option>
+          <option value="1-3 Years" data-ar="1 - 3 سنوات" data-en="1 - 3 Years">1 - 3 سنوات</option>
+          <option value="3-5 Years" data-ar="3 - 5 سنوات" data-en="3 - 5 Years">3 - 5 سنوات</option>
+          <option value="5-10 Years" data-ar="5 - 10 سنوات" data-en="5 - 10 Years">5 - 10 سنوات</option>
+          <option value="10-15 Years" data-ar="10 - 15 سنة" data-en="10 - 15 Years">10 - 15 سنة</option>
+          <option value="15+ Years" data-ar="أكثر من 15 سنة" data-en="15+ Years">أكثر من 15 سنة</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="currentCompany"><span data-ar="الشركة الحالية (اختياري)" data-en="Current Company (Optional)">الشركة الحالية (اختياري)</span></label>
+        <input type="text" id="currentCompany" data-ph-ar="اسم الشركة الحالية أو الأخيرة" data-ph-en="Current or latest company" placeholder="اسم الشركة الحالية أو الأخيرة">
+      </div>
+
+      <div class="field">
+        <label for="jobTitle"><span data-ar="المسمى الوظيفي الحالي / المستهدف" data-en="Current / Target Job Title">المسمى الوظيفي الحالي / المستهدف</span></label>
+        <input type="text" id="jobTitle" data-ph-ar="مثال: Senior Site Engineer" data-ph-en="e.g. Senior Site Engineer" placeholder="مثال: Senior Site Engineer">
+      </div>
+
+      <div class="field">
+        <label for="noticePeriod"><span data-ar="فترة الإشعار (Notice Period)" data-en="Notice Period">فترة الإشعار (Notice Period)</span></label>
+        <select id="noticePeriod">
+          <option value="Immediately" data-ar="متاح فوراً" data-en="Available Immediately">متاح فوراً</option>
+          <option value="2 Weeks" data-ar="أسبوعين" data-en="2 Weeks">أسبوعين</option>
+          <option value="1 Month" data-ar="شهر واحد" data-en="1 Month">شهر واحد</option>
+          <option value="2 Months" data-ar="شهرين" data-en="2 Months">شهرين</option>
+          <option value="3 Months" data-ar="3 أشهر" data-en="3 Months">3 أشهر</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="expectedSalary"><span data-ar="الراتب المتوقع (اختياري)" data-en="Expected Salary (Optional)">الراتب المتوقع (اختياري)</span></label>
+        <input type="text" id="expectedSalary" data-ph-ar="مثال: 25,000 EGP" data-ph-en="e.g. 25,000 EGP" placeholder="مثال: 25,000 EGP">
+      </div>
+
+      <div class="field">
+        <label for="location"><span data-ar="المحافظة / مكان السكن" data-en="Governorate / Location">المحافظة / مكان السكن</span></label>
+        <input type="text" id="location" data-ph-ar="مثال: القاهرة - مدينة نصر" data-ph-en="e.g. Cairo - Nasr City" placeholder="مثال: القاهرة - مدينة نصر">
+      </div>
+
+      <div class="field">
+        <label for="linkedin"><span data-ar="رابط LinkedIn أو Portfolio (اختياري)" data-en="LinkedIn / Portfolio URL (Optional)">رابط LinkedIn أو Portfolio (اختياري)</span></label>
+        <input type="url" id="linkedin" class="ltr-input" placeholder="https://linkedin.com/in/...">
+      </div>
+    </div>
+
+    <!-- ===== الجزء الثاني: رفع السيرة الذاتية ===== -->
+    <div class="sec-head" style="margin-top: 28px;">
+      <span class="sec-num">2</span>
+      <div>
+        <h2 data-ar="رفع السيرة الذاتية (CV)" data-en="Upload Your CV">رفع السيرة الذاتية (CV)</h2>
+        <p data-ar="يُفضل بصيغة PDF — الحد الأقصى 5 ميجابايت" data-en="PDF format preferred — Max size 5 MB">يُفضل بصيغة PDF — الحد الأقصى 5 ميجابايت</p>
+      </div>
+    </div>
+
+    <div class="drop-zone" id="dropZone">
+      <input type="file" id="cvFile" accept=".pdf,.doc,.docx,image/jpeg,image/png">
+      <div class="drop-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <div class="drop-title" data-ar="اضغط هنا لاختيار الـ CV أو اسحب الملف" data-en="Tap to choose your CV or drag & drop">اضغط هنا لاختيار الـ CV أو اسحب الملف</div>
+      <div class="drop-sub" data-ar="PDF / Word / JPG / PNG — بحد أقصى 5 MB" data-en="PDF / Word / JPG / PNG — Max 5 MB">PDF / Word / JPG / PNG — بحد أقصى 5 MB</div>
+    </div>
+
+    <div class="file-pill" id="filePill">
+      <span id="fileInfo">📄 CV.pdf</span>
+      <button type="button" class="file-remove" onclick="clearFile()" title="Remove">✕</button>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">
+      <span class="spinner"></span>
+      <span id="submitBtnText" data-ar="إرسال الطلب والسيرة الذاتية" data-en="Submit Application & CV">إرسال الطلب والسيرة الذاتية</span>
+    </button>
+  </form>
+
+  <!-- ===== شاشة التأكيد بعد الإرسال ===== -->
+  <section id="successCard" class="glass-card">
+    <div class="success-badge">✓</div>
+    <h2 style="margin:0 0 8px; font-weight:800;" data-ar="تم استلام طلبك بنجاح!" data-en="Application Received Successfully!">تم استلام طلبك بنجاح!</h2>
+    <p style="margin:0; color:var(--muted); font-size:14.5px;"
+       data-ar="شكراً لتقديمك في دار العالمية للتشييد والبناء. تم حفظ بياناتك وسيرتك الذاتية وسيتواصل معك فريق الموارد البشرية في أقرب وقت."
+       data-en="Thank you for applying to Dar Al-Alamia. Your application and CV have been saved, and our HR team will contact you soon.">
+      شكراً لتقديمك في دار العالمية للتشييد والبناء. تم حفظ بياناتك وسيرتك الذاتية وسيتواصل معك فريق الموارد البشرية في أقرب وقت.
+    </p>
+    <div class="app-id-box" id="appIdDisplay">DAA-0001</div>
+    <br>
+    <button type="button" class="outline-btn" onclick="resetForNewCandidate()" data-ar="تقديم طلب آخر" data-en="Submit Another Application">تقديم طلب آخر</button>
+  </section>
+
+  <footer>© Dar Al-Alamia for Construction & Engineering • Recruitment Portal</footer>
+</div>
+
+<script>
+  // ⚠️ الصق هنا رابط Google Apps Script Web App الذي ينتهي بـ /exec
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzk0s4ABatX_Se1n0_hdnopJwYfTdTgPEf4vvpDv0TQStUtAF3ImEbnO8c4IoNF_8l_xA/exec';
+
+  let currentLang = 'ar';
+  let selectedFile = null;
+
+  function showToast(msg, isSuccess = false) {
+    const wrap = document.getElementById('toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast' + (isSuccess ? ' success' : '');
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity .25s ease';
+      setTimeout(() => el.remove(), 260);
+    }, 4500);
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    const isEn = currentLang === 'en';
+    document.documentElement.lang = isEn ? 'en' : 'ar';
+    document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+    document.body.classList.toggle('en', isEn);
+    document.getElementById('langBtn').textContent = isEn ? 'عربي' : 'English';
+
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+      el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+    });
+    document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => {
+      el.placeholder = isEn ? el.getAttribute('data-ph-en') : el.getAttribute('data-ph-ar');
+    });
+  }
+
+  // ===== إدارة رفع الملف والسحب والإفلات =====
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('cvFile');
+  const filePill = document.getElementById('filePill');
+  const fileInfo = document.getElementById('fileInfo');
+
+  ['dragenter', 'dragover'].forEach(evt => {
+    dropZone.addEventListener(evt, e => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach(evt => {
+    dropZone.addEventListener(evt, e => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+    });
+  });
+  dropZone.addEventListener('drop', e => {
+    if (e.dataTransfer.files && e.dataTransfer.files.length) {
+      handleFileSelect(e.dataTransfer.files[0]);
+    }
+  });
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files.length) {
+      handleFileSelect(fileInput.files[0]);
+    }
+  });
+
+  function handleFileSelect(file) {
+    const maxSize = 5 * 1024 * 1024;
+    if (file.size > maxSize) {
+      showToast(currentLang === 'ar' ? 'حجم الملف أكبر من 5 ميجابايت، يرجى اختيار ملف أصغر.' : 'File size exceeds 5 MB limit.');
+      clearFile();
+      return;
+    }
+    const allowed = [
+      'application/pdf', 'image/jpeg', 'image/jpg', 'image/png',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    ];
+    if (!allowed.includes(file.type)) {
+      showToast(currentLang === 'ar' ? 'يرجى رفع ملف PDF أو Word أو صورة فقط.' : 'Please upload a PDF, Word, or image file.');
+      clearFile();
+      return;
+    }
+    selectedFile = file;
+    const sizeKB = (file.size / 1024).toFixed(0);
+    fileInfo.textContent = `📄 ${file.name} (${sizeKB > 1024 ? (sizeKB/1024).toFixed(1) + ' MB' : sizeKB + ' KB'})`;
+    filePill.classList.add('show');
+  }
+
+  function clearFile() {
+    selectedFile = null;
+    fileInput.value = '';
+    filePill.classList.remove('show');
+  }
+
+  // ===== إرسال الاستمارة =====
+  document.getElementById('appForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const specialization = document.getElementById('specialization').value;
+    const experience = document.getElementById('experience').value;
+
+    if (!fullName || !phone || !email || !specialization || !experience) {
+      showToast(currentLang === 'ar' ? 'يرجى استكمال جميع الحقول المطلوبة (*)' : 'Please fill in all required fields (*)');
+      return;
+    }
+    if (!selectedFile) {
+      showToast(currentLang === 'ar' ? 'يرجى إرفاق السيرة الذاتية (CV) قبل الإرسال' : 'Please upload your CV before submitting');
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('submitBtnText');
+    btn.disabled = true;
+    btn.classList.add('loading');
+    btnText.textContent = currentLang === 'ar' ? 'جاري رفع الـ CV وحفظ البيانات...' : 'Uploading CV & saving...';
+
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const base64 = ev.target.result.split(',')[1];
+      const payload = {
+        fullName,
+        phone,
+        email,
+        specialization,
+        experience,
+        currentCompany: document.getElementById('currentCompany').value.trim(),
+        jobTitle: document.getElementById('jobTitle').value.trim(),
+        noticePeriod: document.getElementById('noticePeriod').value,
+        expectedSalary: document.getElementById('expectedSalary').value.trim(),
+        location: document.getElementById('location').value.trim(),
+        linkedin: document.getElementById('linkedin').value.trim(),
+        cvFileName: selectedFile.name,
+        cvMimeType: selectedFile.type,
+        cvBase64: base64,
+        lang: currentLang
+      };
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(r => r.json())
+        .then(function(res) {
+          btn.disabled = false;
+          btn.classList.remove('loading');
+          btnText.textContent = currentLang === 'ar' ? 'إرسال الطلب والسيرة الذاتية' : 'Submit Application & CV';
+          if (res && res.success) {
+            document.getElementById('appIdDisplay').textContent = res.applicationId || 'RECEIVED';
+            document.getElementById('appForm').style.display = 'none';
+            document.getElementById('successCard').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            showToast((res && res.message) || 'Error submitting application.');
+          }
+        })
+        .catch(function(err) {
+          btn.disabled = false;
+          btn.classList.remove('loading');
+          btnText.textContent = currentLang === 'ar' ? 'إرسال الطلب والسيرة الذاتية' : 'Submit Application & CV';
+          showToast(currentLang === 'ar' ? 'تعذر الاتصال بالسيرفر، تأكد من الرابط وحاول مرة أخرى.' : 'Connection error, please try again.');
+          console.error(err);
+        });
+    };
+    reader.onerror = function() {
+      btn.disabled = false;
+      btn.classList.remove('loading');
+      btnText.textContent = currentLang === 'ar' ? 'إرسال الطلب والسيرة الذاتية' : 'Submit Application & CV';
+      showToast(currentLang === 'ar' ? 'حدث خطأ أثناء قراءة الملف.' : 'Error reading the CV file.');
+    };
+    reader.readAsDataURL(selectedFile);
+  });
+
+  function resetForNewCandidate() {
+    document.getElementById('appForm').reset();
+    clearFile();
+    document.getElementById('successCard').style.display = 'none';
+    document.getElementById('appForm').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
