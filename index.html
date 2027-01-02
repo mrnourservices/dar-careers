@@ -247,6 +247,43 @@
     }
     .ltr-input { direction: ltr; text-align: left; }
 
+    .chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .loc-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(15, 23, 42, 0.14);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+      transition: all .16s ease;
+    }
+    .loc-chip input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+    .loc-chip:has(input:checked) {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(210, 39, 48, 0.25);
+    }
+
+
     /* ===== Upload Zone ===== */
     .drop-zone {
       position: relative;
@@ -586,6 +623,24 @@
         <label for="linkedin"><span data-ar="رابط LinkedIn أو Portfolio (اختياري)" data-en="LinkedIn / Portfolio URL (Optional)">رابط LinkedIn أو Portfolio (اختياري)</span></label>
         <input type="url" id="linkedin" class="ltr-input" placeholder="https://linkedin.com/in/...">
       </div>
+
+      <div class="field full">
+        <label><span data-ar="أماكن العمل المتاحة لك (المحافظة التي يمكنك العمل فيها)" data-en="Preferred Work Location(s) (Governorates)">أماكن العمل المتاحة لك (المحافظة التي يمكنك العمل فيها)</span><span class="req">*</span></label>
+        <div class="chips-group" id="workLocationsGroup">
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="القاهرة"> <span data-ar="القاهرة" data-en="Cairo">القاهرة</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="الجيزة"> <span data-ar="الجيزة" data-en="Giza">الجيزة</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="العاصمة الإدارية"> <span data-ar="العاصمة الإدارية" data-en="New Capital">العاصمة الإدارية</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="الإسكندرية"> <span data-ar="الإسكندرية" data-en="Alexandria">الإسكندرية</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="الساحل الشمالي / العلمين"> <span data-ar="الساحل الشمالي / العلمين" data-en="North Coast / Alamein">الساحل الشمالي / العلمين</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="العين السخنة / السويس"> <span data-ar="العين السخنة / السويس" data-en="Ain Sokhna / Suez">العين السخنة / السويس</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="البحر الأحمر"> <span data-ar="البحر الأحمر" data-en="Red Sea">البحر الأحمر</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="القليوبية"> <span data-ar="القليوبية" data-en="Qalyubia">القليوبية</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="الشرقية / العاشر من رمضان"> <span data-ar="الشرقية / العاشر" data-en="Sharqia / 10th of Ramadan">الشرقية / العاشر</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="الدلتا"> <span data-ar="الدلتا" data-en="Delta">الدلتا</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="الصعيد"> <span data-ar="الصعيد" data-en="Upper Egypt">الصعيد</span></label>
+          <label class="loc-chip"><input type="checkbox" name="workLoc" value="أي محافظة (مستعد للتنقل)"> <span data-ar="أي محافظة (مستعد للتنقل)" data-en="Anywhere in Egypt">أي محافظة (مستعد للتنقل)</span></label>
+        </div>
+      </div>
     </div>
 
     <!-- ===== الجزء الثاني: رفع السيرة الذاتية ===== -->
@@ -746,6 +801,11 @@
       showToast(currentLang === 'ar' ? 'يرجى استكمال جميع الحقول المطلوبة (*)' : 'Please fill in all required fields (*)');
       return;
     }
+    const preferredWorkLocations = Array.from(document.querySelectorAll('input[name="workLoc"]:checked')).map(cb => cb.value).join('، ');
+    if (!preferredWorkLocations) {
+      showToast(currentLang === 'ar' ? 'يرجى اختيار محافظة واحدة على الأقل لمكان العمل المتاح' : 'Please select at least one preferred work location');
+      return;
+    }
     if (!selectedFile) {
       showToast(currentLang === 'ar' ? 'يرجى إرفاق السيرة الذاتية (CV) قبل الإرسال' : 'Please upload your CV before submitting');
       return;
@@ -771,6 +831,7 @@
         noticePeriod: document.getElementById('noticePeriod').value,
         expectedSalary: document.getElementById('expectedSalary').value.trim(),
         location: document.getElementById('location').value.trim(),
+        preferredWorkLocations: preferredWorkLocations,
         linkedin: document.getElementById('linkedin').value.trim(),
         cvFileName: selectedFile.name,
         cvMimeType: selectedFile.type,
