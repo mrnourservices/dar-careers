@@ -543,6 +543,10 @@
       if (!silent) errEl.textContent = 'أدخل الرقم السري أولاً';
       return;
     }
+    if (!SCRIPT_URL || !SCRIPT_URL.startsWith('http')) {
+      errEl.textContent = '⚠️ من فضلك ضع رابط /exec داخل المتغير SCRIPT_URL في الكود أولاً.';
+      return;
+    }
     currentPin = pin;
     errEl.textContent = 'جاري التحقق...';
     loadData(true);
