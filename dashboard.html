@@ -543,10 +543,6 @@
       if (!silent) errEl.textContent = 'أدخل الرقم السري أولاً';
       return;
     }
-    if (SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbzk0s4ABatX_Se1n0_hdnopJwYfTdTgPEf4vvpDv0TQStUtAF3ImEbnO8c4IoNF_8l_xA/exec')) {
-      errEl.textContent = '⚠️ من فضلك ضع رابط /exec داخل المتغير SCRIPT_URL في الكود أولاً.';
-      return;
-    }
     currentPin = pin;
     errEl.textContent = 'جاري التحقق...';
     loadData(true);
