@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دار العالمية للتشييد والبناء | لوحة تحليلات التوظيف اللايف</title>
+  <link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/m7mdnour12/DarAlAlamiaEMS/refs/heads/main/Logo.jpg">
+  <meta name="theme-color" content="#D22730">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --red: #D22730;
+      --red-dark: #A51B22;
+      --ink: #0F172A;
+      --muted: #475569;
+      --surface: rgba(255, 255, 255, 0.80);
+      --surface-strong: rgba(255, 255, 255, 0.94);
+      --border: rgba(255, 255, 255, 0.85);
+      --line: rgba(15, 23, 42, 0.09);
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 3px 10px rgba(15, 23, 42, 0.06);
+      --radius: 22px;
+      --green: #059669;
+      --amber: #D97706;
+      --blue: #0284C7;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden; }
+    body {
+      font-family: 'Cairo', 'Poppins', sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(11, 37, 69, 0.72) 0%, rgba(19, 78, 124, 0.50) 48%, rgba(210, 39, 48, 0.30) 100%),
+        url('https://raw.githubusercontent.com/m7mdnour12/ems-portal/refs/heads/main/bg-home.jpg') center/cover fixed no-repeat;
+      line-height: 1.55;
+      padding: 18px 16px 48px;
+    }
+
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== شاشة الدخول بالـ PIN ===== */
+    #pinGate {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(10px);
+    }
+    .pin-card {
+      width: min(400px, 100%);
+      padding: 32px 26px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.30);
+    }
+    .pin-card img { height: 58px; border-radius: 12px; margin-bottom: 10px; }
+    .pin-card h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+    .pin-card p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
+    .pin-card input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #CBD5E1;
+      font: 700 18px 'Poppins', monospace;
+      text-align: center;
+      letter-spacing: 6px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .pin-card input:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(210, 39, 48, 0.14); }
+    .pin-err { color: var(--red); font-size: 13px; font-weight: 700; min-height: 20px; margin-top: 8px; }
+
+    /* ===== الهيدر العلوي ===== */
+    .header {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 48px; border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.2; }
+    .brand span { font-size: 12px; color: var(--red); font-weight: 700; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+    .live-badge.paused { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+    .live-badge.paused .live-dot { background: #94A3B8; animation: none; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font: 700 13px 'Cairo', sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform .18s var(--spring), box-shadow .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-red {
+      background: linear-gradient(135deg, var(--red), #EF4444);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(210, 39, 48, 0.3);
+    }
+    .btn-light {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    .updated-note { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    /* ===== بطاقات KPI ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--kpi-color, var(--red));
+    }
+    .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+    .kpi-val {
+      font-family: 'Poppins', 'Cairo', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub { font-size: 11.5px; font-weight: 700; color: var(--kpi-color, var(--muted)); }
+
+    /* ===== الرسوم البيانية ===== */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .chart-card {
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .chart-card h3 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chart-box { position: relative; height: 250px; width: 100%; }
+
+    /* ===== جدول المتقدمين والفلاتر ===== */
+    .table-card { padding: 18px 20px; }
+    .table-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .table-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .filters input, .filters select {
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.90);
+      font: 600 13px 'Cairo', sans-serif;
+      color: var(--ink);
+      outline: none;
+    }
+    .filters input { flex: 1; min-width: 220px; }
+    .filters input:focus, .filters select:focus { border-color: var(--red); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      max-height: 520px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 960px;
+      font-size: 13px;
+      text-align: right;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #F8FAFC;
+      color: #334155;
+      font-weight: 800;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+    tbody tr { cursor: pointer; transition: background .14s ease; }
+    tbody tr:hover td { background: #FEF2F2; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .b-done { background: #DCFCE7; color: #065F46; }
+    .b-pending { background: #FEF3C7; color: #92400E; }
+    .b-error { background: #FEE2E2; color: #991B1B; }
+    .b-word { background: #E0F2FE; color: #075985; }
+    .b-imm { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+
+    .quick-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ql-cv { background: #FEF2F2; color: var(--red); border: 1px solid #FECACA; }
+    .ql-wa { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+
+    /* ===== مودال تفاصيل المرشح ===== */
+    #candModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: min(720px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .info-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    .info-item span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .info-item strong { font-size: 13.5px; color: var(--ink); word-break: break-word; }
+
+    .ai-box {
+      background: linear-gradient(135deg, #FEF2F2 0%, #FFFFFF 100%);
+      border: 1.5px solid #FECACA;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .ai-box h4 { margin: 0 0 10px; color: var(--red); font-size: 14.5px; font-weight: 800; }
+    .ai-row { font-size: 13px; margin-bottom: 6px; }
+    .ai-row b { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .modal-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== بوابة الدخول بالرقم السري ===== -->
+<div id="pinGate">
+  <div class="pin-card">
+    <img src="https://raw.githubusercontent.com/m7mdnour12/DarAlAlamiaEMS/refs/heads/main/Logo.jpg" alt="Dar Al-Alamia">
+    <h2>لوحة تحليلات التوظيف</h2>
+    <p>أدخل الرقم السري الخاص بفريق HR والإدارة</p>
+    <input type="password" id="pinInput" placeholder="••••" onkeydown="if(event.key==='Enter') unlockDashboard()">
+    <button class="btn btn-red" style="width:100%; justify-content:center; padding:12px;" onclick="unlockDashboard()">دخول إلى اللوحة</button>
+    <div id="pinErr" class="pin-err"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- ===== الهيدر ===== -->
+  <header class="glass header">
+    <div class="brand">
+      <img src="https://raw.githubusercontent.com/m7mdnour12/DarAlAlamiaEMS/refs/heads/main/Logo.jpg" alt="Dar Al-Alamia">
+      <div>
+        <h1>لوحة تحليلات إيفينت التوظيف (لايف)</h1>
+        <span>دار العالمية للتشييد والبناء • DAR AL-ALAMIA</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="liveBadge" class="live-badge" onclick="toggleAutoRefresh()" style="cursor:pointer;" title="اضغط لإيقاف أو تشغيل التحديث التلقائي">
+        <span class="live-dot"></span>
+        <span id="liveText">مباشر • كل 30ث</span>
+      </span>
+      <span id="updatedAt" class="updated-note">جاري التحميل...</span>
+      <button class="btn btn-light" onclick="loadData()">🔄 تحديث الآن</button>
+      <button class="btn btn-red" onclick="exportCSV()">⬇️ تصدير Excel</button>
+    </div>
+  </header>
+
+  <!-- ===== بطاقات المؤشرات الرئيسية ===== -->
+  <section class="kpi-grid">
+    <div class="glass kpi" style="--kpi-color: #D22730;">
+      <div class="kpi-label">إجمالي المتقدمين</div>
+      <div class="kpi-val" id="kTotal">0</div>
+      <div class="kpi-sub" id="kTodaySub">اليوم: 0</div>
+    </div>
+    <div class="glass kpi" style="--kpi-color: #0284C7;">
+      <div class="kpi-label">التقديمات آخر ساعة</div>
+      <div class="kpi-val" id="kLastHour">0</div>
+      <div class="kpi-sub">مؤشر زخم الإيفينت الحالي</div>
+    </div>
+    <div class="glass kpi" style="--kpi-color: #059669;">
+      <div class="kpi-label">تم تحليل CV بالـ AI</div>
+      <div class="kpi-val" id="kAiDone">0</div>
+      <div class="kpi-sub" id="kAiRate">0% مكتمل</div>
+    </div>
+    <div class="glass kpi" style="--kpi-color: #D97706;">
+      <div class="kpi-label">قيد التحليل (Pending)</div>
+      <div class="kpi-val" id="kAiPending">0</div>
+      <div class="kpi-sub">يُحدّث تلقائياً كل 5 دقائق</div>
+    </div>
+    <div class="glass kpi" style="--kpi-color: #7C3AED;">
+      <div class="kpi-label">متاحين فوراً للعمل</div>
+      <div class="kpi-val" id="kImmediate">0</div>
+      <div class="kpi-sub">Immediate Notice Period</div>
+    </div>
+    <div class="glass kpi" style="--kpi-color: #64748B;">
+      <div class="kpi-label">مراجعة يدوية / أخطاء</div>
+      <div class="kpi-val" id="kIssues">0</div>
+      <div class="kpi-sub" id="kIssuesSub">Word: 0 | Error: 0</div>
+    </div>
+  </section>
+
+  <!-- ===== الرسوم البيانية ===== -->
+  <section class="charts-grid">
+    <div class="glass chart-card">
+      <h3>📊 توزيع التخصصات الهندسية</h3>
+      <div class="chart-box"><canvas id="chartSpec"></canvas></div>
+    </div>
+    <div class="glass chart-card">
+      <h3>⏱️ معدل التقديم بالساعة اليوم (لايف)</h3>
+      <div class="chart-box"><canvas id="chartHourly"></canvas></div>
+    </div>
+    <div class="glass chart-card">
+      <h3>🎓 مستويات الخبرة</h3>
+      <div class="chart-box"><canvas id="chartExp"></canvas></div>
+    </div>
+    <div class="glass chart-card">
+      <h3>🚀 فترة الإشعار (Notice Period)</h3>
+      <div class="chart-box"><canvas id="chartNotice"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ===== جدول المرشحين ===== -->
+  <section class="glass table-card">
+    <div class="table-head">
+      <h3>👥 سجل المتقدمين المباشر (<span id="filteredCount">0</span>)</h3>
+      <span style="font-size:12px; color:var(--muted); font-weight:600;">اضغط على أي صف لعرض ملف المرشح وملخص الـ AI كامل</span>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="ابحث بالاسم، الموبايل، الشركة، المهارات، الجامعة، أو ملخص AI..." oninput="renderTable()">
+      <select id="filterSpec" onchange="renderTable()"><option value="">كل التخصصات</option></select>
+      <select id="filterExp" onchange="renderTable()"><option value="">كل الخبرات</option></select>
+      <select id="filterNotice" onchange="renderTable()"><option value="">كل فترات الإشعار</option></select>
+      <select id="filterWorkLoc" onchange="renderTable()"><option value="">كل أماكن العمل المتاحة</option></select>
+      <select id="filterAi" onchange="renderTable()">
+        <option value="">كل حالات AI</option>
+        <option value="Done">تم التحليل (Done)</option>
+        <option value="Pending AI">قيد التحليل (Pending)</option>
+        <option value="AI Error">خطأ AI</option>
+        <option value="Manual">مراجعة يدوية (Word)</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الكود</th>
+            <th>الوقت</th>
+            <th>الاسم</th>
+            <th>التخصص</th>
+            <th>الخبرة</th>
+            <th>الشركة الحالية</th>
+            <th>الإشعار</th>
+            <th>حالة AI</th>
+            <th>إجراءات سريعة</th>
+          </tr>
+        </thead>
+        <tbody id="candBody">
+          <tr><td colspan="9" style="text-align:center; padding:28px; color:var(--muted);">جاري تحميل البيانات...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- ===== مودال تفاصيل المرشح ===== -->
+<div id="candModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <h3 id="mName" style="margin:0; font-size:20px; font-weight:800;"></h3>
+        <div id="mSub" style="font-size:13px; color:var(--muted); font-weight:700;"></div>
+      </div>
+      <button class="btn btn-light" onclick="closeModal()">✕ إغلاق</button>
+    </div>
+    <div class="modal-grid" id="mInfo"></div>
+    <div class="ai-box" id="mAiBox"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;" id="mActions"></div>
+  </div>
+</div>
+
+<script>
+  // ⚠️ الصق هنا نفس رابط Google Apps Script Web App الذي ينتهي بـ /exec
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzk0s4ABatX_Se1n0_hdnopJwYfTdTgPEf4vvpDv0TQStUtAF3ImEbnO8c4IoNF_8l_xA/exec';
+
+  let currentPin = sessionStorage.getItem('daa_dash_pin') || '';
+  let allCandidates = [];
+  let autoRefreshOn = true;
+  let refreshTimer = null;
+  let charts = {};
+
+  if (currentPin) {
+    document.getElementById('pinInput').value = currentPin;
+    unlockDashboard(true);
+  }
+
+  function unlockDashboard(silent) {
+    const pin = document.getElementById('pinInput').value.trim();
+    const errEl = document.getElementById('pinErr');
+    if (!pin) {
+      if (!silent) errEl.textContent = 'أدخل الرقم السري أولاً';
+      return;
+    }
+    if (SCRIPT_URL.includes('https://script.google.com/macros/s/AKfycbzk0s4ABatX_Se1n0_hdnopJwYfTdTgPEf4vvpDv0TQStUtAF3ImEbnO8c4IoNF_8l_xA/exec')) {
+      errEl.textContent = '⚠️ من فضلك ضع رابط /exec داخل المتغير SCRIPT_URL في الكود أولاً.';
+      return;
+    }
+    currentPin = pin;
+    errEl.textContent = 'جاري التحقق...';
+    loadData(true);
+  }
+
+  function loadData(fromGate) {
+    const url = `${SCRIPT_URL}?action=dashboard&pin=${encodeURIComponent(currentPin)}&_t=${Date.now()}`;
+    fetch(url)
+      .then(r => r.json())
+      .then(res => {
+        if (!res || !res.success) {
+          if (res && res.unauthorized) {
+            sessionStorage.removeItem('daa_dash_pin');
+            document.getElementById('pinGate').style.display = 'flex';
+            document.getElementById('pinErr').textContent = 'الرقم السري غير صحيح، حاول مرة أخرى.';
+          } else {
+            document.getElementById('pinErr').textContent = (res && res.message) || 'تعذر تحميل البيانات.';
+          }
+          return;
+        }
+        sessionStorage.setItem('daa_dash_pin', currentPin);
+        document.getElementById('pinGate').style.display = 'none';
+        document.getElementById('pinErr').textContent = '';
+
+        updateUI(res);
+        if (fromGate) startTimer();
+      })
+      .catch(err => {
+        console.error(err);
+        if (fromGate) {
+          document.getElementById('pinErr').textContent = 'تعذر الاتصال بالسيرفر، تأكد من رابط /exec وإن النشر New Version.';
+        }
+      });
+  }
+
+  function startTimer() {
+    if (refreshTimer) clearInterval(refreshTimer);
+    refreshTimer = setInterval(() => {
+      if (autoRefreshOn && !document.hidden) loadData(false);
+    }, 30000);
+  }
+
+  function toggleAutoRefresh() {
+    autoRefreshOn = !autoRefreshOn;
+    const badge = document.getElementById('liveBadge');
+    const txt = document.getElementById('liveText');
+    badge.classList.toggle('paused', !autoRefreshOn);
+    txt.textContent = autoRefreshOn ? 'مباشر • كل 30ث' : 'التحديث متوقف';
+  }
+
+  function updateUI(res) {
+    const s = res.summary || {};
+    document.getElementById('updatedAt').textContent = `آخر تحديث: ${(res.updatedAt || '').split(' ')[1] || res.updatedAt || ''}`;
+    document.getElementById('kTotal').textContent = s.total || 0;
+    document.getElementById('kTodaySub').textContent = `تقديمات اليوم: ${s.today || 0}`;
+    document.getElementById('kLastHour').textContent = s.lastHour || 0;
+    document.getElementById('kAiDone').textContent = s.aiDone || 0;
+    const pct = s.total ? Math.round(((s.aiDone || 0) / s.total) * 100) : 0;
+    document.getElementById('kAiRate').textContent = `${pct}% من الإجمالي`;
+    document.getElementById('kAiPending').textContent = s.aiPending || 0;
+    document.getElementById('kImmediate').textContent = s.immediate || 0;
+    document.getElementById('kIssues').textContent = (s.aiError || 0) + (s.manualWord || 0);
+    document.getElementById('kIssuesSub').textContent = `Word: ${s.manualWord || 0} | Error: ${s.aiError || 0}`;
+
+    allCandidates = res.candidates || [];
+    populateFilterOptions();
+    renderCharts(res);
+    renderTable();
+  }
+
+  function populateFilterOptions() {
+    const fill = (id, vals, defaultLbl) => {
+      const sel = document.getElementById(id);
+      const prev = sel.value;
+      const uniq = [...new Set(vals.filter(Boolean))].sort();
+      sel.innerHTML = `<option value="">${defaultLbl}</option>` +
+        uniq.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+      sel.value = prev;
+    };
+    fill('filterSpec', allCandidates.map(c => c.specialization), 'كل التخصصات');
+    fill('filterExp', allCandidates.map(c => c.experience), 'كل الخبرات');
+    fill('filterNotice', allCandidates.map(c => c.noticePeriod), 'كل فترات الإشعار');
+    const allWorkLocs = allCandidates.flatMap(c => String(c.preferredWorkLocations || '').split(/[،,]/).map(x => x.trim()).filter(Boolean));
+    fill('filterWorkLoc', allWorkLocs, 'كل أماكن العمل المتاحة');
+  }
+
+  function renderCharts(res) {
+    const palette = ['#D22730', '#0F172A', '#0284C7', '#059669', '#D97706', '#7C3AED', '#EC4899', '#14B8A6', '#64748B', '#F97316'];
+
+    const upsert = (key, canvasId, cfg) => {
+      if (charts[key]) { charts[key].destroy(); }
+      charts[key] = new Chart(document.getElementById(canvasId), cfg);
+    };
+
+    const specs = (res.bySpecialization || []).slice(0, 10);
+    upsert('spec', 'chartSpec', {
+      type: 'bar',
+      data: {
+        labels: specs.map(x => x.label),
+        datasets: [{
+          label: 'عدد المتقدمين',
+          data: specs.map(x => x.count),
+          backgroundColor: '#D22730',
+          borderRadius: 8
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+
+    const hourly = res.hourlyToday || [];
+    upsert('hourly', 'chartHourly', {
+      type: 'line',
+      data: {
+        labels: hourly.map(x => x.label),
+        datasets: [{
+          label: 'طلبات / ساعة',
+          data: hourly.map(x => x.count),
+          borderColor: '#0284C7',
+          backgroundColor: 'rgba(2, 132, 199, 0.16)',
+          fill: true,
+          tension: 0.35,
+          pointRadius: 4,
+          pointBackgroundColor: '#0284C7'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+
+    const exps = res.byExperience || [];
+    upsert('exp', 'chartExp', {
+      type: 'doughnut',
+      data: {
+        labels: exps.map(x => x.label),
+        datasets: [{ data: exps.map(x => x.count), backgroundColor: palette }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { font: { family: 'Cairo', size: 11 } } } }
+      }
+    });
+
+    const notices = res.byNoticePeriod || [];
+    upsert('notice', 'chartNotice', {
+      type: 'bar',
+      data: {
+        labels: notices.map(x => x.label),
+        datasets: [{
+          label: 'عدد المرشحين',
+          data: notices.map(x => x.count),
+          backgroundColor: '#059669',
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+  }
+
+  function getFiltered() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const spec = document.getElementById('filterSpec').value;
+    const exp = document.getElementById('filterExp').value;
+    const notice = document.getElementById('filterNotice').value;
+    const ai = document.getElementById('filterAi').value;
+    const wLoc = document.getElementById('filterWorkLoc').value;
+
+    return allCandidates.filter(c => {
+      if (spec && c.specialization !== spec) return false;
+      if (exp && c.experience !== exp) return false;
+      if (notice && c.noticePeriod !== notice) return false;
+      if (wLoc && !String(c.preferredWorkLocations || '').includes(wLoc)) return false;
+      if (ai) {
+        if (ai === 'Manual' && !c.aiStatus.toLowerCase().includes('word') && !c.aiStatus.toLowerCase().includes('manual')) return false;
+        else if (ai !== 'Manual' && c.aiStatus !== ai) return false;
+      }
+      if (q) {
+        const hay = [c.id, c.name, c.phone, c.email, c.specialization, c.currentCompany, c.jobTitle, c.location, c.preferredWorkLocations, c.aiUniversity, c.aiCompanies, c.aiSkills, c.aiSummary].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function aiBadge(status) {
+    const s = String(status || '');
+    if (s === 'Done') return `<span class="badge b-done">✓ تم التحليل</span>`;
+    if (s === 'Pending AI') return `<span class="badge b-pending">⏳ قيد التحليل</span>`;
+    if (s.toLowerCase().includes('word') || s.toLowerCase().includes('manual')) return `<span class="badge b-word">📄 Word يدوي</span>`;
+    return `<span class="badge b-error">⚠️ خطأ AI</span>`;
+  }
+
+  function waUrl(phone) {
+    const digits = String(phone || '').replace(/\D/g, '');
+    if (!digits) return '';
+    const intl = digits.startsWith('0') ? ('2' + digits) : digits;
+    return `https://wa.me/${intl}`;
+  }
+
+  function renderTable() {
+    const list = getFiltered();
+    document.getElementById('filteredCount').textContent = list.length;
+    const tbody = document.getElementById('candBody');
+
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:26px; color:var(--muted);">لا توجد نتائج مطابقة حالياً</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map((c, idx) => {
+      const wa = waUrl(c.phone);
+      const isImm = c.noticePeriod.toLowerCase().includes('immediate') || c.noticePeriod.includes('فوراً');
+      return `<tr onclick="openModal(${idx})">
+        <td style="font-family:Poppins,monospace; font-weight:700; font-size:12px;">${esc(c.id)}</td>
+        <td dir="ltr" style="font-size:12px; color:var(--muted); white-space:nowrap;">${esc(c.timestamp)}</td>
+        <td><strong>${esc(c.name)}</strong><div style="font-size:11.5px; color:var(--muted);" dir="ltr">${esc(c.phone)}</div></td>
+        <td>${esc(c.specialization)}</td>
+        <td style="white-space:nowrap;">${esc(c.experience)}</td>
+        <td>${esc(c.currentCompany || '-')}</td>
+        <td>${isImm ? `<span class="badge b-imm">${esc(c.noticePeriod)}</span>` : esc(c.noticePeriod)}</td>
+        <td>${aiBadge(c.aiStatus)}</td>
+        <td onclick="event.stopPropagation();" style="white-space:nowrap;">
+          ${c.cvUrl ? `<a class="quick-link ql-cv" href="${esc(c.cvUrl)}" target="_blank" rel="noopener">CV</a>` : ''}
+          ${wa ? `<a class="quick-link ql-wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+        </td>
+      </tr>`;
+    }).join('');
+
+    window._lastFiltered = list;
+  }
+
+  function openModal(idx) {
+    const c = (window._lastFiltered || [])[idx];
+    if (!c) return;
+    document.getElementById('mName').textContent = c.name;
+    document.getElementById('mSub').textContent = `${c.id} • ${c.specialization} • ${c.experience}`;
+
+    const fields = [
+      ['الموبايل / واتساب', c.phone],
+      ['البريد الإلكتروني', c.email],
+      ['الشركة الحالية', c.currentCompany || '-'],
+      ['المسمى الوظيفي', c.jobTitle || '-'],
+      ['فترة الإشعار', c.noticePeriod || '-'],
+      ['الراتب المتوقع', c.expectedSalary || '-'],
+      ['مكان السكن', c.location || '-'],
+      ['أماكن العمل المتاحة', c.preferredWorkLocations || '-'],
+      ['وقت التقديم', c.timestamp]
+    ];
+    document.getElementById('mInfo').innerHTML = fields.map(([k, v]) =>
+      `<div class="info-item"><span>${k}</span><strong>${esc(v)}</strong></div>`
+    ).join('');
+
+    const aiBox = document.getElementById('mAiBox');
+    if (c.aiStatus === 'Done') {
+      aiBox.innerHTML = `
+        <h4>✨ البيانات المستخرجة من الـ CV بالذكاء الاصطناعي</h4>
+        <div class="ai-row"><b>الجامعة وسنة التخرج:</b> ${esc(c.aiUniversity)}</div>
+        <div class="ai-row"><b>الخبرة الفعلية:</b> ${esc(c.aiExperience)}</div>
+        <div class="ai-row"><b>الشركات والمشاريع السابقة:</b> ${esc(c.aiCompanies)}</div>
+        <div class="ai-row"><b>المهارات والبرامج:</b> ${esc(c.aiSkills)}</div>
+        <div class="ai-row" style="margin-top:8px; padding-top:8px; border-top:1px dashed #FECACA;"><b>ملخص تقييمي:</b> ${esc(c.aiSummary)}</div>
+      `;
+    } else {
+      aiBox.innerHTML = `<h4>حالة تحليل الـ CV: ${esc(c.aiStatus)}</h4><div class="ai-row">${esc(c.aiError || 'لم يكتمل التحليل بعد أو الملف بصيغة Word.')}</div>`;
+    }
+
+    const wa = waUrl(c.phone);
+    document.getElementById('mActions').innerHTML = `
+      ${c.cvUrl ? `<a class="btn btn-red" style="text-decoration:none;" href="${esc(c.cvUrl)}" target="_blank" rel="noopener">📄 فتح السيرة الذاتية (CV)</a>` : ''}
+      ${wa ? `<a class="btn btn-light" style="text-decoration:none; color:#059669;" href="${esc(wa)}" target="_blank" rel="noopener">💬 مراسلة واتساب</a>` : ''}
+      ${c.linkedin ? `<a class="btn btn-light" style="text-decoration:none; color:#0284C7;" href="${esc(c.linkedin)}" target="_blank" rel="noopener">🔗 LinkedIn / Portfolio</a>` : ''}
+    `;
+
+    document.getElementById('candModal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('candModal').style.display = 'none';
+  }
+
+  function exportCSV() {
+    const list = getFiltered();
+    if (!list.length) return alert('لا توجد بيانات لتصديرها');
+    const headers = ['ID', 'Timestamp', 'Name', 'Phone', 'Email', 'Specialization', 'Experience', 'Current Company', 'Job Title', 'Notice Period', 'Expected Salary', 'Location', 'Preferred Work Locations', 'AI Status', 'AI University', 'AI Actual Exp', 'AI Companies', 'AI Skills', 'AI Summary', 'CV Link'];
+    const csvRows = [headers.join(',')].concat(list.map(c => [
+      c.id, c.timestamp, c.name, c.phone, c.email, c.specialization, c.experience,
+      c.currentCompany, c.jobTitle, c.noticePeriod, c.expectedSalary, c.location, c.preferredWorkLocations,
+      c.aiStatus, c.aiUniversity, c.aiExperience, c.aiCompanies, c.aiSkills, c.aiSummary, c.cvUrl
+    ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')));
+
+    const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `DarAlAlamia_Event_Candidates_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  }
+
+  function esc(str) {
+    return String(str === undefined || str === null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+</script>
+</body>
+</html>
